@@ -1,0 +1,153 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { TypeAnimation } from 'react-type-animation';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { HiArrowDown } from 'react-icons/hi';
+
+const Hero = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        delayChildren: 0.3,
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.5 },
+    },
+  };
+
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center animated-gradient overflow-hidden"
+    >
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: 'linear',
+          }}
+          className="absolute top-20 left-20 w-72 h-72 bg-accent/10 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            scale: [1.2, 1, 1.2],
+            rotate: [360, 180, 0],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: 'linear',
+          }}
+          className="absolute bottom-20 right-20 w-96 h-96 bg-neon/10 rounded-full blur-3xl"
+        />
+      </div>
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+      >
+        <motion.div variants={itemVariants} className="mb-4">
+          <span className="text-accent text-lg md:text-xl font-mono">
+            $ whoami
+          </span>
+        </motion.div>
+
+        <motion.h1
+          variants={itemVariants}
+          className="text-5xl md:text-7xl lg:text-8xl font-bold font-mono mb-6"
+        >
+          <span className="gradient-text">Trivikram Varma</span>
+        </motion.h1>
+
+        <motion.div variants={itemVariants} className="text-2xl md:text-4xl mb-8 h-20 font-mono">
+          <TypeAnimation
+            sequence={[
+              '> Software Developer',
+              2000,
+              '> AI & ML Enthusiast',
+              2000,
+              '> Problem Solver',
+              2000,
+              '> Full Stack Developer',
+              2000,
+            ]}
+            wrapper="span"
+            speed={50}
+            repeat={Infinity}
+            className="text-gray-400"
+          />
+        </motion.div>
+
+        <motion.p
+          variants={itemVariants}
+          className="text-lg md:text-xl text-gray-500 max-w-3xl mx-auto mb-10 font-mono"
+        >
+          <span className="text-accent">// </span>B.Tech in Computer Science @ KLU
+          <br />
+          <span className="text-accent">// </span>Building innovative solutions with modern tech
+        </motion.p>
+
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-wrap justify-center gap-4 mb-12"
+        >
+          <motion.a
+            href="#projects"
+            whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(99, 102, 241, 0.5)' }}
+            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 bg-accent hover:bg-accentLight rounded-full text-white font-semibold transition-all duration-300"
+          >
+            View Projects
+          </motion.a>
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 glass rounded-full text-white font-semibold transition-all duration-300 hover:border-accent"
+          >
+            Contact Me
+          </motion.a>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="flex justify-center gap-6 mb-12">
+          <motion.a
+            href="https://github.com/trivikram17"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.2, color: '#6366f1' }}
+            className="text-gray-400 hover:text-accent transition-colors text-3xl"
+          >
+            <FaGithub />
+          </motion.a>
+          <motion.a
+            href="mailto:trivikramvarma@example.com"
+            whileHover={{ scale: 1.2, color: '#6366f1' }}
+            className="text-gray-400 hover:text-accent transition-colors text-3xl"
+          >
+            <FaEnvelope />
+          </motion.a>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+};
+
+export default Hero;
