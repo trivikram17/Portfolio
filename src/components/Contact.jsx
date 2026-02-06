@@ -193,12 +193,12 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ scale: 1.02, borderColor: '#00ff41' }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full py-4 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all ${
+                className={`w-full py-4 rounded-lg font-semibold font-mono flex items-center justify-center gap-2 transition-all border-2 ${
                   isSubmitting
-                    ? 'bg-gray-600 cursor-not-allowed'
-                    : 'bg-accent hover:bg-accentLight animate-glow'
+                    ? 'bg-gray-800 border-gray-700 cursor-not-allowed text-gray-500'
+                    : 'bg-transparent border-gray-700 hover:border-accent text-gray-400 hover:text-accent hover:bg-accent/10'
                 }`}
               >
                 {isSubmitting ? (

@@ -111,17 +111,17 @@ const Hero = () => {
         >
           <motion.a
             href="#projects"
-            whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(99, 102, 241, 0.5)' }}
+            whileHover={{ scale: 1.05, borderColor: '#00ff41', backgroundColor: 'rgba(0, 255, 65, 0.1)' }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-accent hover:bg-accentLight rounded-full text-white font-semibold transition-all duration-300"
+            className="px-8 py-4 bg-transparent border-2 border-gray-700 hover:border-accent rounded-lg text-gray-400 hover:text-accent font-semibold font-mono transition-all duration-300"
           >
             View Projects
           </motion.a>
           <motion.a
             href="#contact"
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, borderColor: '#00ff41' }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 glass rounded-full text-white font-semibold transition-all duration-300 hover:border-accent"
+            className="px-8 py-4 glass rounded-lg border-2 border-gray-800 text-gray-500 hover:text-accent font-semibold font-mono transition-all duration-300"
           >
             Contact Me
           </motion.a>
