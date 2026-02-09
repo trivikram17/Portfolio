@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { TypeAnimation } from 'react-type-animation';
 import { FaGithub, FaExternalLinkAlt, FaReact, FaNodeJs, FaPython, FaBrain } from 'react-icons/fa';
 import { SiTypescript, SiTailwindcss, SiSupabase, SiVite, SiScikitlearn, SiPandas } from 'react-icons/si';
 
@@ -79,25 +80,53 @@ const Projects = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.25,
+        delayChildren: 0.1,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { opacity: 0, y: 60 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 },
+      transition: { 
+        duration: 0.8,
+        ease: [0.6, -0.05, 0.01, 0.99]
+      },
     },
   };
 
   return (
     <section id="projects" className="py-20 bg-secondary relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-neon/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      {/* Animated Background decoration */}
+      <motion.div 
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.3, 0.5, 0.3],
+          x: [0, 50, 0],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-0 left-0 w-96 h-96 bg-neon/5 rounded-full blur-3xl" 
+      />
+      <motion.div 
+        animate={{
+          scale: [1.2, 1, 1.2],
+          opacity: [0.3, 0.5, 0.3],
+          x: [0, -50, 0],
+        }}
+        transition={{
+          duration: 18,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" 
+      />
 
       <motion.div
         ref={ref}
@@ -108,7 +137,19 @@ const Projects = () => {
       >
         <motion.div variants={itemVariants} className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold font-mono mb-4">
-            <span className="text-accent">$ ls </span>Featured <span className="gradient-text">Projects</span>
+            <span className="text-accent">
+              <TypeAnimation
+                sequence={[
+                  '$ lsz...', 
+                  500,
+                  '$ ls', 
+                ]}
+                wrapper="span"
+                speed={50}
+                cursor={false}
+              />{' '}
+            </span>
+            Featured <span className="gradient-text">Projects</span>
           </h2>
           <div className="w-24 h-1 bg-accent mx-auto" />
           <p className="mt-6 text-gray-500 text-lg max-w-2xl mx-auto font-mono">
@@ -123,31 +164,56 @@ const Projects = () => {
               variants={itemVariants}
               onHoverStart={() => setHoveredIndex(index)}
               onHoverEnd={() => setHoveredIndex(null)}
-              className="glass rounded-2xl overflow-hidden hover:border-accent transition-all duration-500 group"
+              whileHover={{
+                scale: 1.02,
+                boxShadow: '0 0 40px rgba(0, 255, 65, 0.3)'
+              }}
+              className="glass rounded-2xl overflow-hidden transition-all duration-500 group"
             >
               <div className={`grid md:grid-cols-2 gap-8 p-8 ${index % 2 === 1 ? 'md:grid-flow-dense' : ''}`}>
                 {/* Project Image */}
                 <motion.div
                   className={`relative overflow-hidden rounded-xl ${index % 2 === 1 ? 'md:col-start-2' : ''}`}
-                  whileHover={{ scale: 1.02 }}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.4 }}
                 >
-                  <img
+                  <motion.img
                     src={project.image}
                     alt={project.title}
                     className="w-full h-64 object-cover rounded-xl"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.4 }}
                   />
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: hoveredIndex === index ? 1 : 0 }}
-                    className="absolute inset-0 bg-gradient-to-t from-accent/50 to-transparent rounded-xl"
-                  />
+                    transition={{ duration: 0.3 }}
+                    className="absolute inset-0 bg-gradient-to-t from-accent/60 via-accent/20 to-transparent rounded-xl flex items-center justify-center"
+                  >
+                    <motion.div
+                      initial={{ scale: 0, rotate: 0 }}
+                      animate={{ 
+                        scale: hoveredIndex === index ? 1 : 0,
+                        rotate: hoveredIndex === index ? 360 : 0
+                      }}
+                      transition={{ duration: 0.5, ease: "backOut" }}
+                      className="text-6xl text-white"
+                    >
+                      ✨
+                    </motion.div>
+                  </motion.div>
                 </motion.div>
 
                 {/* Project Details */}
                 <div className={`space-y-4 ${index % 2 === 1 ? 'md:col-start-1 md:row-start-1' : ''}`}>
-                  <h3 className="text-2xl md:text-3xl font-bold group-hover:text-accent transition-colors">
+                  <motion.h3 
+                    className="text-2xl md:text-3xl font-bold group-hover:text-accent transition-colors"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ delay: index * 0.2, duration: 0.6 }}
+                  >
                     {project.title}
-                  </h3>
+                  </motion.h3>
 
                   <p className="text-gray-400 leading-relaxed">
                     {project.description}
@@ -207,12 +273,31 @@ const Projects = () => {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.05 }}
+                      whileHover={{ 
+                        scale: 1.08,
+                        boxShadow: '0 0 25px rgba(0, 255, 65, 0.5)'
+                      }}
                       whileTap={{ scale: 0.95 }}
-                      className="flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accentLight rounded-lg text-white font-semibold transition-all"
+                      className="flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accentLight rounded-lg text-white font-semibold transition-all relative overflow-hidden group/btn"
                     >
-                      <FaGithub />
-                      View Code
+                      <motion.span
+                        className="relative z-10 flex items-center gap-2"
+                        whileHover={{ x: -5 }}
+                      >
+                        <motion.span
+                          animate={{ rotate: [0, 360] }}
+                          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                        >
+                          <FaGithub />
+                        </motion.span>
+                        View Code
+                      </motion.span>
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-accent to-neon"
+                        initial={{ x: '-100%' }}
+                        whileHover={{ x: 0 }}
+                        transition={{ duration: 0.3 }}
+                      />
                     </motion.a>
                   </div>
                 </div>

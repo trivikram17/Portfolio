@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { TypeAnimation } from 'react-type-animation';
 import { FaEnvelope, FaGithub, FaLinkedin, FaPaperPlane } from 'react-icons/fa';
 
 const Contact = () => {
@@ -88,7 +89,19 @@ const Contact = () => {
       >
         <motion.div variants={itemVariants} className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold font-mono mb-4">
-            <span className="text-accent">$ contact </span>Get In <span className="gradient-text">Touch</span>
+            <span className="text-accent">
+              <TypeAnimation
+                sequence={[
+                  '$ conect...', 
+                  500,
+                  '$ contact', 
+                ]}
+                wrapper="span"
+                speed={50}
+                cursor={false}
+              />{' '}
+            </span>
+            Get In <span className="gradient-text">Touch</span>
           </h2>
           <div className="w-24 h-1 bg-accent mx-auto" />
           <p className="mt-6 text-gray-500 text-lg max-w-2xl mx-auto font-mono">

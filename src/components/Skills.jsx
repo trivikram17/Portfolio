@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { TypeAnimation } from 'react-type-animation';
 import { 
   FaJava, 
   FaReact, 
@@ -78,7 +79,8 @@ const Skills = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.12,
+        delayChildren: 0.1,
       },
     },
   };
@@ -88,8 +90,23 @@ const Skills = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 },
+      transition: { 
+        duration: 0.6,
+        ease: [0.6, -0.05, 0.01, 0.99]
+      },
     },
+  };
+
+  const cardHoverVariants = {
+    rest: { scale: 1 },
+    hover: {
+      scale: 1.05,
+      y: -10,
+      transition: {
+        duration: 0.3,
+        ease: "easeOut"
+      }
+    }
   };
 
   return (
@@ -97,14 +114,29 @@ const Skills = () => {
       {/* Background decoration */}
       <motion.div
         animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
+          scale: [1, 1.3, 1],
+          opacity: [0.3, 0.6, 0.3],
+          rotate: [0, 90, 0],
         }}
         transition={{
-          duration: 8,
+          duration: 10,
           repeat: Infinity,
+          ease: "easeInOut",
         }}
         className="absolute top-20 right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
+      />
+      <motion.div
+        animate={{
+          scale: [1.3, 1, 1.3],
+          opacity: [0.3, 0.6, 0.3],
+          rotate: [0, -90, 0],
+        }}
+        transition={{
+          duration: 12,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-20 left-20 w-96 h-96 bg-neon/10 rounded-full blur-3xl"
       />
 
       <motion.div
@@ -116,7 +148,19 @@ const Skills = () => {
       >
         <motion.div variants={itemVariants} className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold font-mono mb-4">
-            <span className="text-accent">$ </span>Technical <span className="gradient-text">Skills</span>
+            <span className="text-accent">
+              <TypeAnimation
+                sequence={[
+                  '$ Tech...', 
+                  500,
+                  '$ Technical', 
+                ]}
+                wrapper="span"
+                speed={50}
+                cursor={false}
+              />{' '}
+            </span>
+            <span className="gradient-text">Skills</span>
           </h2>
           <div className="w-24 h-1 bg-accent mx-auto" />
           <p className="mt-6 text-gray-500 text-lg max-w-2xl mx-auto font-mono">
@@ -129,19 +173,32 @@ const Skills = () => {
             <motion.div
               key={catIndex}
               variants={itemVariants}
-              whileHover={{ y: -10 }}
-              className="glass p-6 rounded-2xl hover:border-accent transition-all duration-300 group"
+              initial="rest"
+              whileHover="hover"
+              className="glass p-6 rounded-2xl transition-all duration-300 group relative overflow-hidden"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <motion.div
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                  className="text-accent"
-                >
-                  {category.icon}
-                </motion.div>
-                <h3 className="text-xl font-semibold font-mono">{category.title}</h3>
-              </div>
+              {/* Animated glow effect on hover */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-br from-accent/10 to-neon/10 opacity-0 group-hover:opacity-100 rounded-2xl"
+                transition={{ duration: 0.3 }}
+              />
+              
+              <motion.div
+                className="absolute inset-0 border-2 border-transparent group-hover:border-accent/50 rounded-2xl"
+                transition={{ duration: 0.3 }}
+              />
+              
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-6">
+                  <motion.div
+                    whileHover={{ rotate: 360, scale: 1.2 }}
+                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                    className="text-accent"
+                  >
+                    {category.icon}
+                  </motion.div>
+                  <h3 className="text-xl font-semibold font-mono">{category.title}</h3>
+                </div>
 
               <div className="space-y-3">
                 {category.skills.map((skill, skillIndex) => (
@@ -150,21 +207,35 @@ const Skills = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: catIndex * 0.1 + skillIndex * 0.05 }}
-                    whileHover={{ x: 10, scale: 1.05 }}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all duration-300"
+                    whileHover={{ 
+                      x: 10, 
+                      scale: 1.05,
+                      backgroundColor: 'rgba(255, 255, 255, 0.15)'
+                    }}
+                    className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all duration-300 cursor-pointer group/skill"
                   >
                     <motion.span
-                      whileHover={{ scale: 1.3, rotate: 360 }}
-                      transition={{ duration: 0.3 }}
+                      whileHover={{ 
+                        scale: 1.4, 
+                        rotate: 360 
+                      }}
+                      transition={{ duration: 0.5, ease: "easeOut" }}
                       style={{ color: skill.color }}
-                      className="text-2xl"
+                      className="text-2xl relative"
                     >
                       {skill.icon}
+                      <motion.span
+                        className="absolute -inset-2 bg-current opacity-0 group-hover/skill:opacity-20 rounded-full blur-md"
+                        transition={{ duration: 0.3 }}
+                      />
                     </motion.span>
-                    <span className="text-gray-300">{skill.name}</span>
+                    <span className="text-gray-300 group-hover/skill:text-accent transition-colors">
+                      {skill.name}
+                    </span>
                   </motion.div>
                 ))}
               </div>
+            </div>
             </motion.div>
           ))}
         </div>
